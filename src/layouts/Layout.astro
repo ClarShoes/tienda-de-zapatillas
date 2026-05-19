@@ -1,0 +1,82 @@
+---
+export interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | CLAR´SHOES</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: 'Inter', sans-serif; background: #fafafa; }
+      a { text-decoration: none; color: inherit; }
+      
+      /* Navigation */
+      nav {
+        background: #000;
+        color: white;
+        padding: 1rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+      
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+      
+      .nav-links a:hover {
+        opacity: 0.8;
+      }
+      
+      footer {
+        background: #111;
+        color: #aaa;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 3rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-container">
+        <a href="/" class="logo">CLAR´SHOES</a>
+        <div class="nav-links">
+          <a href="/damas">Damas</a>
+          <a href="/caballeros">Caballeros</a>
+          <a href="/ninos">Niños</a>
+        </div>
+      </div>
+    </nav>
+    
+    <slot />
+    
+    <footer>
+      <p>© 2026 CLAR´SHOES | Cali, Colombia 🇨🇴</p>
+      <p>Envíos a todo el país | Domicilios en Cali</p>
+    </footer>
+  </body>
+</html>
